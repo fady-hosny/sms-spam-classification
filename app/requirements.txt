@@ -1,0 +1,7 @@
+# Versions the demo app is run with. scikit-learn must match the version the
+# saved artifact was pickled with (see ../requirements.txt).
+streamlit==1.65.0
+scikit-learn==1.7.2
+numpy==2.2.6
+nltk==3.10.4
+joblib==1.5.2
