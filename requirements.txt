@@ -1,0 +1,8 @@
+# Package versions the notebook was executed and verified with, on Python 3.10.
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+nltk==3.10.4
+matplotlib==3.10.9
+seaborn==0.13.2
+jupyter==1.1.1
