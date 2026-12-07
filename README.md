@@ -29,9 +29,13 @@ with an internet connection.
 
 ## How to run
 
+Python 3.10 is the version the notebook was executed with, and `requirements.txt` pins the exact
+package versions that were used. Run the commands below from the repository root, so the `data/`
+folder the notebook writes stays at the top level.
+
 ```bash
-pip install pandas numpy scikit-learn nltk matplotlib seaborn jupyter
-jupyter notebook sms_spam_classification.ipynb
+pip install -r requirements.txt
+jupyter notebook notebooks/sms_spam_classification.ipynb
 ```
 
 Then run all cells (Cell > Run All). The first run downloads the NLTK `stopwords` and `wordnet`
@@ -40,7 +44,7 @@ data packages, which needs an internet connection once.
 To execute it without opening Jupyter:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace sms_spam_classification.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/sms_spam_classification.ipynb
 ```
 
 The split uses `random_state=42`, so every run produces the same numbers.
@@ -90,7 +94,8 @@ Notes on the data:
 ## Files
 
 ```
-sms_spam_classification.ipynb   the notebook, executed with all outputs saved
-data/SMSSpamCollection          raw dataset file (UCI, tab-separated), created by the notebook on first run
-README.md                       this file
+notebooks/sms_spam_classification.ipynb   the notebook, executed with all outputs saved
+requirements.txt                          pinned package versions the notebook was run with
+data/SMSSpamCollection                    raw dataset file (UCI, tab-separated), created by the notebook on first run
+README.md                                 this file
 ```
