@@ -3,6 +3,14 @@
 A text-classification project that decides whether an SMS message is **spam** or **ham**
 (a normal message), using classic NLP preprocessing and a Multinomial Naive Bayes classifier.
 
+## Live demo
+
+Try it in the browser: **https://sms-spam-classifier-fady.streamlit.app**
+
+Type a message and the page shows the predicted label, the probability the model gives each
+class, and the cleaned text it actually used. The app loads a saved copy of the trained model,
+so it does not retrain when the page opens.
+
 ## What it does
 
 1. Loads the SMS Spam Collection (5,574 labelled messages).
@@ -48,6 +56,26 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/sms_spam_classific
 ```
 
 The split uses `random_state=42`, so every run produces the same numbers.
+
+## The demo app
+
+`app/` holds a small Streamlit app that serves this classifier.
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/app.py
+```
+
+- `app/spam_model.joblib` is the fitted TF-IDF vectoriser and Multinomial Naive Bayes model,
+  saved after training on the same 4,455-message training split the notebook uses.
+- `app/spam_text.py` holds the cleaning function, copied from the notebook so the app preprocesses
+  text exactly the same way.
+- `app/train_model.py` rebuilds the artifact from the raw data. It checks the test-set metrics
+  against the numbers in this README and refuses to save a model that drifts from them:
+
+```bash
+python app/train_model.py
+```
 
 ## Results
 
@@ -96,6 +124,7 @@ Notes on the data:
 ```
 notebooks/sms_spam_classification.ipynb   the notebook, executed with all outputs saved
 requirements.txt                          pinned package versions the notebook was run with
+app/                                      Streamlit demo: app.py, spam_text.py, train_model.py, requirements.txt, spam_model.joblib
 data/SMSSpamCollection                    raw dataset file (UCI, tab-separated), created by the notebook on first run
 README.md                                 this file
 ```
