@@ -39,7 +39,12 @@ st.write(
     "TF-IDF + Multinomial Naive Bayes, trained on the SMS Spam Collection "
     f"({meta['train_messages']:,} training messages)."
 )
-st.caption("اكتب رسالة SMS واضغط صنّف — هتعرف إذا كانت سبام ولا رسالة عادية.")
+st.markdown(
+    '<p dir="rtl" style="text-align: right; font-size: 0.9rem; color: #666;">'
+    "اكتب رسالة SMS واضغط صنّف — هتعرف إذا كانت سبام ولا رسالة عادية."
+    "</p>",
+    unsafe_allow_html=True,
+)
 
 message = st.text_area(
     "Message / الرسالة",
