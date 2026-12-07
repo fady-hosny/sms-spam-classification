@@ -23,8 +23,9 @@ Published on the UCI Machine Learning Repository.
 - Size: 5,574 messages, 4,827 ham / 747 spam (13.4% spam)
 - Format: one message per line, `label<TAB>message`
 
-A copy of the raw file is included in `data/SMSSpamCollection` so the notebook runs offline.
-If that file is missing, the notebook downloads and unzips it from UCI automatically.
+The notebook downloads the dataset itself: if `data/SMSSpamCollection` is not already there, it
+fetches the zip from the URL above and unzips it into `data/`, so a fresh clone runs end to end
+with an internet connection.
 
 ## How to run
 
@@ -90,6 +91,6 @@ Notes on the data:
 
 ```
 sms_spam_classification.ipynb   the notebook, executed with all outputs saved
-data/SMSSpamCollection          raw dataset file (UCI, tab-separated)
+data/SMSSpamCollection          raw dataset file (UCI, tab-separated), created by the notebook on first run
 README.md                       this file
 ```
