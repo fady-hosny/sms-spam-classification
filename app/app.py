@@ -77,9 +77,11 @@ if st.button("Classify / صنّف", type="primary"):
                 p_ham = float(probabilities[classes.index("ham")])
 
                 if p_spam >= 0.5:
-                    st.error(f"SPAM / سبام — {p_spam:.1%}")
+                    st.error(f"SPAM — {p_spam:.1%}")
+                    st.caption("سبام")
                 else:
-                    st.success(f"HAM / رسالة عادية — {p_ham:.1%}")
+                    st.success(f"HAM — {p_ham:.1%}")
+                    st.caption("رسالة عادية")
 
                 col_spam, col_ham = st.columns(2)
                 col_spam.metric("P(spam)", f"{p_spam:.2%}")
